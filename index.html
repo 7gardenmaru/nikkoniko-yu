@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ニッコニコ湯 | NIKKONIKO BATHHOUSE 福井駅前</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --mint:#5EC8C0;
+  --mint-dark:#3AADA5;
+  --mint-bg:#7ECFCA;
+  --frame:#B8894A;
+  --frame-dark:#8B6230;
+  --red:#E8463A;
+  --yellow:#F5C800;
+  --purple:#9B8EC4;
+  --navy:#2A4B6E;
+  --green:#4B9B5E;
+  --pop-pink:#F472B6;
+  --pop-orange:#FB923C;
+  --dark:#1A1A1A;
+  --cream:#FAF8F0;
+  --offwhite:#F0EDE3;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--dark);color:var(--dark);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 32px;
+  background:rgba(26,26,26,0.97);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(94,200,192,0.15);
+}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-yu{
+  width:30px;height:30px;background:var(--red);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Shippori Mincho',serif;font-size:13px;font-weight:600;color:white;
+  box-shadow:0 0 12px rgba(232,70,58,0.45);
+}
+.nav-name{font-family:'Dela Gothic One',sans-serif;font-size:13px;letter-spacing:0.1em;color:var(--cream)}
+.nav-links{display:flex;gap:26px}
+.nav-links a{font-size:11px;letter-spacing:0.25em;color:rgba(250,248,240,0.4);transition:color .2s}
+.nav-links a:hover{color:var(--yellow)}
+.nav-cta{
+  background:var(--yellow);color:var(--dark);
+  font-family:'Dela Gothic One',sans-serif;font-size:11px;letter-spacing:0.12em;
+  padding:9px 20px;border-radius:1px;transition:box-shadow .2s;
+}
+.nav-cta:hover{box-shadow:0 0 16px rgba(245,200,0,0.5)}
+@media(max-width:700px){.nav-links{display:none}nav{padding:12px 20px}}
+
+/* ─── 電球ライン ─── */
+.bulb-strip{
+  display:flex;align-items:center;padding:9px 0;
+  background:var(--frame-dark);overflow:hidden;
+  border-top:2px solid var(--frame);border-bottom:2px solid var(--frame);
+  width:100%;
+}
+.bulb{width:16px;height:16px;border-radius:50%;flex-shrink:0;margin:0 5px}
+.br{background:var(--red);box-shadow:0 0 7px var(--red),0 0 18px rgba(232,70,58,0.5);animation:bl 1.4s ease-in-out infinite}
+.by{background:var(--yellow);box-shadow:0 0 7px var(--yellow),0 0 18px rgba(245,200,0,0.5);animation:bl 1.4s ease-in-out infinite 0.35s}
+.bm{background:var(--mint);box-shadow:0 0 7px var(--mint),0 0 18px rgba(94,200,192,0.5);animation:bl 1.4s ease-in-out infinite 0.7s}
+.bp{background:var(--pop-pink);box-shadow:0 0 7px var(--pop-pink),0 0 18px rgba(244,114,182,0.5);animation:bl 1.4s ease-in-out infinite 1.05s}
+.bw{background:#fff;box-shadow:0 0 6px #fff,0 0 14px rgba(255,255,255,0.4);animation:bl 1.4s ease-in-out infinite 0.175s}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:0.15}}
+.bulbs60{display:flex;align-items:center;flex-wrap:nowrap}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;
+  background:var(--mint-bg);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.hero-glass{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.18) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.18) 1px,transparent 1px),
+    linear-gradient(rgba(0,0,0,0.04) 2px,transparent 2px),
+    linear-gradient(90deg,rgba(0,0,0,0.04) 2px,transparent 2px);
+  background-size:40px 40px,40px 40px,8px 8px,8px 8px;
+}
+.hero-diamond{
+  position:absolute;top:-15%;right:-8%;
+  width:55%;height:130%;
+  background:var(--yellow);transform:skewX(-9deg);z-index:0;
+}
+.hero-diamond::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle 1.5px at center,rgba(0,0,0,0.07) 0,transparent 1.5px);
+  background-size:9px 9px;
+}
+.hero-sign-frame{
+  position:absolute;
+  top:80px;left:50%;transform:translateX(-50%);
+  width:calc(100% - 48px);max-width:1100px;
+  height:calc(100% - 100px);
+  border:8px solid var(--frame);border-radius:4px;
+  z-index:1;pointer-events:none;
+  box-shadow:inset 0 0 0 3px var(--frame-dark),0 0 0 3px var(--frame-dark),0 0 40px rgba(184,137,74,0.2);
+}
+.hero-sign-frame::before,.hero-sign-frame::after{
+  content:'';position:absolute;width:18px;height:18px;border-radius:50%;
+  background:var(--yellow);box-shadow:0 0 10px var(--yellow),0 0 24px rgba(245,200,0,0.5);
+}
+.hero-sign-frame::before{top:-11px;left:-11px}
+.hero-sign-frame::after{top:-11px;right:-11px}
+.sign-bolt-bl{position:absolute;bottom:-11px;left:-11px;width:18px;height:18px;border-radius:50%;background:var(--yellow);box-shadow:0 0 10px var(--yellow),0 0 24px rgba(245,200,0,0.5)}
+.sign-bolt-br{position:absolute;bottom:-11px;right:-11px;width:18px;height:18px;border-radius:50%;background:var(--yellow);box-shadow:0 0 10px var(--yellow),0 0 24px rgba(245,200,0,0.5)}
+.hero-glow{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse 35% 35% at 72% 48%,rgba(232,70,58,0.1),transparent 65%);
+}
+.hero-body{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1fr auto;
+  flex:1;min-height:calc(100vh - 80px);padding-top:58px;
+}
+@media(max-width:860px){.hero-body{grid-template-columns:1fr}}
+.hero-left{padding:56px 48px 48px;display:flex;flex-direction:column;justify-content:space-between}
+@media(max-width:860px){.hero-left{padding:40px 24px 36px}}
+@keyframes fup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+.hero-fever{
+  font-family:'Dela Gothic One',sans-serif;
+  font-size:clamp(10px,1.8vw,13px);letter-spacing:0.6em;
+  color:var(--red);text-shadow:0 0 16px rgba(232,70,58,0.7);
+  margin-bottom:16px;opacity:0;animation:fup 0.6s ease forwards 0.1s;
+}
+.hero-tagline{
+  font-family:'Shippori Mincho',serif;
+  font-size:clamp(20px,3.8vw,34px);font-weight:600;
+  color:var(--dark);line-height:1.6;letter-spacing:0.04em;
+  margin-bottom:28px;opacity:0;animation:fup 0.6s ease forwards 0.35s;
+}
+.hero-tagline em{color:var(--red);font-style:normal;text-shadow:0 0 20px rgba(232,70,58,0.25)}
+.hero-tagline-sub{font-family:'Dela Gothic One',sans-serif;font-size:clamp(14px,2.4vw,20px);letter-spacing:0.06em;color:var(--dark);margin-bottom:20px;opacity:0;animation:fup 0.6s ease forwards 0.5s;line-height:1.5}
+.hero-desc{
+  font-size:clamp(13px,1.7vw,15px);line-height:2;
+  color:rgba(26,26,26,0.62);margin-bottom:32px;
+  opacity:0;animation:fup 0.6s ease forwards 0.65s;
+}
+.hero-open{
+  display:inline-flex;flex-direction:column;
+  position:relative;padding:13px 20px;margin-bottom:24px;
+  background:var(--dark);
+  opacity:0;animation:fup 0.6s ease forwards 0.7s;
+}
+.hero-open::before{
+  content:'';position:absolute;inset:-2px;z-index:-1;
+  background:linear-gradient(90deg,var(--red),var(--yellow),var(--mint),var(--purple));
+}
+.hero-open-sm{font-size:9px;letter-spacing:0.45em;color:var(--yellow);margin-bottom:2px}
+.hero-open-lg{font-family:'Dela Gothic One',sans-serif;font-size:clamp(15px,2.2vw,21px);letter-spacing:0.12em;color:var(--cream)}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px;opacity:0;animation:fup 0.6s ease forwards 0.9s}
+.btn-main{
+  background:var(--red);color:white;
+  font-family:'Dela Gothic One',sans-serif;font-size:13px;letter-spacing:0.15em;
+  padding:16px 34px;box-shadow:0 0 20px rgba(232,70,58,0.4);
+  transition:box-shadow .2s,transform .15s;display:inline-block;
+}
+.btn-main:hover{box-shadow:0 0 40px rgba(232,70,58,0.7);transform:translateY(-1px)}
+.btn-line{
+  background:#06C755;color:white;
+  font-family:'Dela Gothic One',sans-serif;font-size:12px;letter-spacing:0.1em;
+  padding:15px 26px;display:inline-flex;align-items:center;gap:7px;transition:opacity .2s;
+}
+.btn-line:hover{opacity:0.88}
+.btn-ghost{
+  border:2px solid rgba(26,26,26,0.22);color:var(--dark);
+  font-size:11px;letter-spacing:0.2em;padding:14px 22px;
+  transition:border-color .2s;display:inline-block;
+}
+.btn-ghost:hover{border-color:var(--dark)}
+.hero-right{display:flex;align-items:center;justify-content:center;padding:80px 52px 48px 24px;position:relative}
+@media(max-width:860px){.hero-right{padding:24px 24px 40px;justify-content:flex-start}}
+.hero-logo{opacity:0;animation:fup 0.8s ease forwards 0.45s}
+
+/* ─── 壁画バナー ─── */
+.popwall{background:var(--dark);padding:0;overflow:hidden;border-top:6px solid var(--frame);border-bottom:6px solid var(--frame)}
+.popwall-stripe{display:flex;height:80px}
+.stripe{flex:1;position:relative;overflow:hidden}
+.s1{background:#E8463A}.s2{background:#F5C800}.s3{background:#5EC8C0}
+.s4{background:#9B8EC4}.s5{background:#F472B6}.s6{background:#FB923C}
+.s7{background:#4B9B5E}.s8{background:#2A4B6E}
+.stripe::after{content:'';position:absolute;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,0.12);top:15px;left:50%;transform:translateX(-50%)}
+
+/* ─── TICKER ─── */
+.ticker{background:var(--red);padding:10px 0;overflow:hidden;white-space:nowrap}
+.ticker-track{display:inline-flex;animation:tick 22s linear infinite}
+.ticker-item{font-family:'Dela Gothic One',sans-serif;font-size:11px;letter-spacing:0.35em;color:white;padding:0 44px}
+.ticker-star{color:var(--yellow)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─── SECTIONS ─── */
+section{padding:96px 24px}
+.inner{max-width:920px;margin:0 auto}
+.s-label{font-family:'Dela Gothic One',sans-serif;font-size:9px;letter-spacing:0.55em;color:var(--red);margin-bottom:12px}
+.s-title{font-family:'Shippori Mincho',serif;font-size:clamp(22px,4vw,36px);font-weight:600;line-height:1.5;letter-spacing:0.04em;margin-bottom:36px}
+.bar{width:32px;height:3px;margin-bottom:26px}
+.bar-r{background:var(--red)}.bar-y{background:var(--yellow)}.bar-m{background:var(--mint-dark)}.bar-f{background:var(--frame)}
+
+/* ─── STORY ─── */
+.story{background:var(--cream)}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+@media(max-width:720px){.story-grid{grid-template-columns:1fr}.story-photo{margin-top:48px}}
+.story-p{font-family:'Shippori Mincho',serif;font-size:16px;line-height:2.15;color:var(--dark);margin-bottom:22px}
+.story-p strong{color:var(--red)}
+.story-pull{
+  background:var(--dark);color:var(--cream);
+  border-left:4px solid var(--yellow);padding:26px;
+  font-family:'Shippori Mincho',serif;font-size:17px;font-weight:500;line-height:1.9;letter-spacing:0.04em;
+}
+.story-photo{position:relative;padding:8px 8px 44px 8px;overflow:visible}
+.story-img{width:100%;aspect-ratio:3/4;overflow:hidden}
+.story-img img{width:100%;height:100%;object-fit:cover;display:block}
+.story-frame{position:absolute;inset:-8px;border:5px solid var(--frame);pointer-events:none;z-index:1}
+.story-frame::before,.story-frame::after{content:'';position:absolute;width:14px;height:14px;border-radius:50%;background:var(--yellow);box-shadow:0 0 8px var(--yellow)}
+.story-frame::before{top:-9px;left:-9px}
+.story-frame::after{top:-9px;right:-9px}
+.story-frame-bl,.story-frame-br{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--yellow);box-shadow:0 0 8px var(--yellow);z-index:2}
+.story-frame-bl{bottom:-9px;left:-9px}
+.story-frame-br{bottom:-9px;right:-9px}
+.story-badge{position:absolute;bottom:-28px;right:-12px;z-index:2;background:var(--yellow);padding:14px 16px;text-align:center;box-shadow:4px 4px 0 var(--frame)}
+.story-badge-n{font-family:'Dela Gothic One',sans-serif;font-size:28px;color:var(--dark);display:block;line-height:1}
+.story-badge-s{font-size:8px;letter-spacing:0.3em;color:var(--dark);display:block;margin-top:2px}
+
+/* ─── FEATURES ─── */
+.features{background:var(--dark)}
+.features .s-title{color:var(--cream)}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;margin-top:40px}
+.feat-card{background:rgba(94,200,192,0.04);padding:30px 24px;border-top:3px solid rgba(94,200,192,0.12);transition:background .2s,border-color .2s}
+.feat-card:hover{background:rgba(94,200,192,0.09);border-color:var(--yellow)}
+.feat-no{font-family:'Dela Gothic One',sans-serif;font-size:10px;letter-spacing:0.4em;color:var(--mint);margin-bottom:12px}
+.feat-name{font-family:'Shippori Mincho',serif;font-size:19px;font-weight:600;color:var(--cream);margin-bottom:9px}
+.feat-desc{font-size:13px;line-height:1.9;color:rgba(250,248,240,0.42)}
+.feat-pill{display:inline-block;margin-top:11px;font-family:'Dela Gothic One',sans-serif;font-size:9px;letter-spacing:0.18em;padding:4px 10px;background:var(--red);color:white}
+
+/* ─── SCENES ─── */
+.scenes{background:var(--offwhite)}
+.scene-list{display:flex;flex-direction:column;margin-top:40px}
+.scene{display:grid;grid-template-columns:60px 1fr;border-top:1px solid rgba(26,26,22,0.08);padding:24px 0}
+.scene:last-child{border-bottom:1px solid rgba(26,26,22,0.08)}
+.scene-no{font-family:'Dela Gothic One',sans-serif;font-size:30px;color:rgba(26,26,22,0.07);padding-top:2px}
+.scene-who{font-size:10px;letter-spacing:0.3em;color:var(--red);margin-bottom:5px;font-weight:500}
+.scene-text{font-family:'Shippori Mincho',serif;font-size:14px;line-height:2;color:var(--dark)}
+
+/* ─── SCHEDULE ─── */
+.schedule{background:var(--dark)}
+.schedule .s-title{color:var(--cream)}
+.tl{position:relative;padding-left:34px;margin-top:44px}
+.tl::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:1px;background:rgba(94,200,192,0.15)}
+.tl-item{position:relative;padding-bottom:34px}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:-38px;top:7px;width:10px;height:10px;border-radius:50%}
+.dot-now{background:var(--yellow);box-shadow:0 0 0 3px rgba(245,200,0,0.2);animation:pulse 1.5s ease-in-out infinite}
+.dot-cf{background:var(--mint);box-shadow:0 0 0 3px rgba(94,200,192,0.2)}
+.dot-open{background:var(--red);box-shadow:0 0 0 3px rgba(232,70,58,0.2)}
+.dot-def{background:rgba(255,255,255,0.18)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(245,200,0,0.2)}50%{box-shadow:0 0 0 6px rgba(245,200,0,0.1)}}
+.tl-date{font-family:'Dela Gothic One',sans-serif;font-size:9px;letter-spacing:0.4em;color:rgba(250,248,240,0.28);margin-bottom:4px}
+.tl-name{font-family:'Shippori Mincho',serif;font-size:17px;font-weight:500;color:var(--cream);margin-bottom:4px;letter-spacing:0.03em}
+.tl-badge{display:inline-block;font-family:'Dela Gothic One',sans-serif;font-size:8px;letter-spacing:0.18em;padding:2px 8px;margin-left:8px;vertical-align:middle}
+.tl-badge.now{background:var(--yellow);color:var(--dark)}
+.tl-badge.open{background:var(--mint-dark);color:var(--dark)}
+.tl-desc{font-size:12px;color:rgba(250,248,240,0.36);line-height:1.8}
+
+/* ─── CROWDFUND ─── */
+.crowdfund{background:var(--cream)}
+.cf-box{
+  background:var(--dark);padding:42px;margin-top:40px;
+  position:relative;overflow:hidden;
+  border:3px solid var(--frame);
+  box-shadow:0 0 0 6px var(--frame-dark),0 0 0 8px var(--frame);
+}
+.cf-box::before,.cf-box::after{content:'';position:absolute;width:16px;height:16px;border-radius:50%;background:var(--yellow);box-shadow:0 0 10px var(--yellow)}
+.cf-box::before{top:-10px;left:-10px}
+.cf-box::after{bottom:-10px;right:-10px}
+.cf-label{font-family:'Dela Gothic One',sans-serif;font-size:9px;letter-spacing:0.5em;color:var(--mint);margin-bottom:10px}
+.cf-title{font-family:'Shippori Mincho',serif;font-size:clamp(17px,2.8vw,25px);font-weight:600;color:var(--cream);margin-bottom:16px;letter-spacing:0.04em}
+.cf-body{font-size:14px;line-height:2;color:rgba(250,248,240,0.48);margin-bottom:28px}
+.returns{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:28px}
+.ret{background:rgba(94,200,192,0.06);border-left:3px solid var(--mint);padding:13px}
+.ret-amt{font-family:'Dela Gothic One',sans-serif;font-size:16px;color:var(--yellow);margin-bottom:3px}
+.ret-name{font-size:12px;color:var(--cream);margin-bottom:2px;font-weight:500}
+.ret-desc{font-size:11px;color:rgba(250,248,240,0.36);line-height:1.6}
+.cf-note{font-size:11px;color:rgba(250,248,240,0.23);border-top:1px solid rgba(255,255,255,0.05);padding-top:16px;line-height:1.9}
+
+/* ─── SNS ─── */
+.sns-sec{background:var(--offwhite)}
+.sns-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:40px}
+.sns-card{padding:24px 20px;text-align:center;border:1px solid rgba(26,26,22,0.08);background:var(--cream);transition:border-color .2s,transform .2s;display:block}
+.sns-card:hover{border-color:var(--red);transform:translateY(-2px)}
+.sns-icon{width:44px;height:44px;border-radius:50%;margin:0 auto 11px;display:flex;align-items:center;justify-content:center}
+.sns-icon svg{width:20px;height:20px;fill:white}
+.sns-tw .sns-icon{background:var(--dark)}
+.sns-ig .sns-icon{background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF)}
+.sns-ln .sns-icon{background:#06C755}
+.sns-platform{font-family:'Dela Gothic One',sans-serif;font-size:14px;color:var(--dark);margin-bottom:3px}
+.sns-handle{font-size:11px;color:#888;margin-bottom:11px}
+.sns-cta{font-size:11px;color:var(--red);letter-spacing:0.15em;font-weight:500}
+
+/* ─── SIGNUP ─── */
+.signup{
+  background:var(--mint-bg);padding:76px 24px;text-align:center;
+  position:relative;overflow:hidden;
+  border-top:6px solid var(--frame);border-bottom:6px solid var(--frame);
+}
+.signup::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.2) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.2) 1px,transparent 1px),
+    linear-gradient(rgba(0,0,0,0.03) 2px,transparent 2px),
+    linear-gradient(90deg,rgba(0,0,0,0.03) 2px,transparent 2px);
+  background-size:40px 40px,40px 40px,8px 8px,8px 8px;
+}
+.signup-inner{position:relative;z-index:1}
+.signup-title{font-family:'Shippori Mincho',serif;font-size:clamp(17px,3.2vw,26px);font-weight:600;color:var(--dark);line-height:1.65;letter-spacing:0.05em;margin-bottom:9px}
+.signup-sub{font-size:13px;color:rgba(26,26,22,0.58);margin-bottom:32px;line-height:1.9}
+.signup-form{display:flex;flex-wrap:wrap;gap:8px;max-width:460px;margin:0 auto;justify-content:center}
+.signup-input{flex:1;min-width:220px;padding:14px 16px;border:none;border-bottom:2px solid rgba(26,26,22,0.28);background:transparent;font-size:14px;font-family:'Noto Sans JP',sans-serif;color:var(--dark);outline:none;transition:border-color .2s}
+.signup-input::placeholder{color:rgba(26,26,22,0.38)}
+.signup-input:focus{border-color:var(--dark)}
+.signup-btn{padding:14px 26px;background:var(--dark);color:var(--yellow);border:none;font-family:'Dela Gothic One',sans-serif;font-size:13px;letter-spacing:0.1em;cursor:pointer;transition:opacity .2s}
+.signup-btn:hover{opacity:0.85}
+
+/* ─── ACCESS ─── */
+.access{background:var(--cream)}
+.access-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
+@media(max-width:720px){.access-grid{grid-template-columns:1fr}}
+.access-addr{font-family:'Shippori Mincho',serif;font-size:15px;line-height:2;color:var(--dark);margin-bottom:22px}
+.access-rows{display:flex;flex-direction:column;gap:13px}
+.access-row{display:flex;align-items:baseline;gap:13px}
+.access-key{font-size:10px;letter-spacing:0.25em;color:var(--red);white-space:nowrap;min-width:52px;font-weight:500}
+.access-val{font-size:13px;line-height:1.8;color:var(--dark)}
+.map-frame{width:100%;aspect-ratio:4/3;overflow:hidden;border:4px solid var(--frame);box-shadow:0 0 0 2px var(--frame-dark)}
+.map-frame iframe{width:100%;height:100%;border:none;display:block}
+
+/* ─── FOOTER ─── */
+footer{background:var(--dark);padding:0 24px 32px;text-align:center}
+.foot-logo{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px;padding-top:48px}
+.foot-yu{width:32px;height:32px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Shippori Mincho',serif;font-size:13px;font-weight:600;color:white;box-shadow:0 0 12px rgba(232,70,58,0.5)}
+.foot-name{font-family:'Dela Gothic One',sans-serif;font-size:15px;color:var(--cream);letter-spacing:0.1em}
+.foot-sub{font-size:9px;letter-spacing:0.4em;color:rgba(250,248,240,0.2);margin-bottom:26px}
+.foot-links{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-bottom:32px}
+.foot-links a{font-size:10px;letter-spacing:0.22em;color:rgba(250,248,240,0.28);transition:color .2s}
+.foot-links a:hover{color:var(--yellow)}
+.foot-7g{font-size:10px;color:rgba(250,248,240,0.17);letter-spacing:0.1em;margin-bottom:6px}
+.foot-7g a{color:var(--mint)}
+.foot-copy{font-size:9px;color:rgba(250,248,240,0.13);letter-spacing:0.2em}
+</style>
+
+<style>
+/* v5 layout fixes */
+
+/* Hero: ensure sign frame corners show correctly */
+.hero-sign-frame { overflow: visible; }
+
+/* Hero body min-height fix */
+.hero { min-height: 100vh; }
+.hero-body { min-height: calc(100vh - 58px); }
+
+/* SVG logo wrapper */
+.hero-logo { display: flex; align-items: center; justify-content: center; }
+
+/* Story section: photo container needs overflow visible for badge + frame */
+.story > .inner { overflow: visible; }
+.story-grid { overflow: visible; }
+
+/* Bulbs: prevent x-overflow on entire page */
+.bulb-strip { max-width: 100vw; }
+.bulbs60 { min-width: max-content; }
+
+/* CF box corner bolts — add bottom 2 explicitly with pseudo on inner spans */
+.cf-box-br, .cf-box-bl {
+  position: absolute; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--yellow); box-shadow: 0 0 10px var(--yellow);
+}
+.cf-box-bl { bottom: -10px; left: -10px; }
+.cf-box-br { bottom: -10px; right: -10px; }
+
+/* Access grid mobile fix */
+@media(max-width: 600px) {
+  .access-grid { grid-template-columns: 1fr; gap: 32px; }
+  .returns { grid-template-columns: 1fr 1fr; }
+  section { padding: 64px 20px; }
+  .inner { max-width: 100%; }
+}
+
+/* Nav z-index above everything */
+nav { z-index: 300; }
+
+/* Ticker: no wrapping, smooth loop */
+.ticker { white-space: nowrap; }
+.ticker-track { will-change: transform; }
+
+/* Story photo relative context for absolute children */
+.story-photo { position: relative !important; }
+.story-frame, .story-frame-bl, .story-frame-br { position: absolute !important; }
+
+/* Hero open badge — no layout break */
+.hero-open { display: inline-flex; width: auto; }
+
+/* Feat card min-height for consistency */
+.feat-card { min-height: 180px; }
+
+/* CF returns grid */
+.cf-returns-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:28px}
+.cf-ret{background:rgba(94,200,192,0.06);border:1px solid rgba(94,200,192,0.15);padding:20px 16px;position:relative}
+.cf-ret--hot{border-color:var(--yellow);background:rgba(245,200,0,0.05)}
+.cf-ret-badge{position:absolute;top:-1px;right:-1px;background:var(--yellow);color:var(--dark);font-family:"Dela Gothic One",sans-serif;font-size:9px;letter-spacing:0.15em;padding:3px 10px}
+.cf-ret-head{margin-bottom:14px}
+.cf-ret-price{font-family:"Dela Gothic One",sans-serif;font-size:18px;color:var(--yellow);display:block;line-height:1;margin-bottom:4px}
+.cf-ret-name{font-size:12px;color:var(--cream);font-weight:500;display:block}
+.cf-ret-goods{min-height:64px;display:flex;align-items:center;margin-bottom:14px}
+.cf-ret-list{list-style:none;padding:0;border-top:1px solid rgba(94,200,192,0.15);padding-top:12px}
+.cf-ret-list li{font-size:12px;color:rgba(250,248,240,0.55);line-height:1.8;padding-left:10px;position:relative}
+.cf-ret-list li::before{content:"—";position:absolute;left:0;color:rgba(94,200,192,0.5);font-size:10px}
+.cf-ret-list small{font-size:10px;color:rgba(250,248,240,0.35);display:block}
+
+/* CF goods strip */
+.cf-goods-strip{background:rgba(0,0,0,0.3);border:1px solid rgba(94,200,192,0.1);padding:20px;margin-bottom:20px}
+.cf-goods-title{font-family:"Dela Gothic One",sans-serif;font-size:9px;letter-spacing:0.4em;color:var(--mint);margin-bottom:16px}
+.cf-goods-row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.cf-good{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:56px}
+.cf-good span{font-size:9px;color:rgba(250,248,240,0.45);letter-spacing:0.05em;text-align:center}
+@media(max-width:600px){.cf-returns-grid{grid-template-columns:1fr 1fr}.cf-goods-row{gap:10px}}
+</style>
+<style>
+/* ============================================================
+   RESPONSIVE OVERHAUL v5
+   ============================================================ */
+
+/* ── WIDE DESKTOP (1200px+) ── */
+@media(min-width:1200px){
+  .inner{max-width:1060px}
+  .hero-left{padding:72px 64px 64px 96px}
+  .hero-right{padding:80px 80px 64px 32px}
+  nav{padding:14px 48px}
+  .hero-tagline{font-size:38px}
+  .hero-desc{font-size:16px;max-width:480px}
+  .s-title{font-size:38px}
+  .feat-grid{grid-template-columns:repeat(3,1fr)}
+  .cf-returns-grid{grid-template-columns:repeat(4,1fr)}
+  section{padding:112px 40px}
+}
+
+/* ── TABLET (480–860px) ── */
+@media(max-width:860px) and (min-width:480px){
+  .hero-body{grid-template-columns:1fr;min-height:auto}
+  .hero-left{padding:48px 36px 36px}
+  .hero-right{display:flex;padding:0 36px 48px;justify-content:flex-start}
+  .hero-logo svg{width:200px;height:296px}
+  .hero-tagline{font-size:26px}
+  .hero-tagline-sub{font-size:16px}
+  .hero-desc{font-size:13px}
+  .story-grid{grid-template-columns:1fr 1fr;gap:36px}
+  .feat-grid{grid-template-columns:repeat(2,1fr)}
+  .cf-returns-grid{grid-template-columns:repeat(2,1fr)}
+  .cf-goods-row{flex-wrap:wrap}
+  .access-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .hero-sign-frame{display:none}
+  section{padding:72px 28px}
+  .inner{padding:0}
+}
+
+/* ── MOBILE (< 480px) ── */
+@media(max-width:480px){
+  /* NAV */
+  nav{padding:11px 16px}
+  .nav-name{font-size:12px}
+  .nav-cta{font-size:10px;padding:7px 14px;letter-spacing:0.08em}
+
+  /* HERO */
+  .hero{min-height:auto}
+  .hero-body{grid-template-columns:1fr;padding-top:56px}
+  .hero-left{padding:36px 20px 28px}
+  .hero-right{display:none}  /* logo hidden on mobile — text carries the weight */
+  .hero-sign-frame{display:none}
+  .hero-glass{display:none}
+  .hero-diamond{display:none}
+  .hero-glow{display:none}
+  .hero{background:linear-gradient(160deg,#3AADA5 0%,#5EC8C0 35%,#F5C800 100%)}
+  
+  .hero-fever{font-size:10px;letter-spacing:0.4em;margin-bottom:12px}
+  .hero-tagline{font-size:clamp(22px,7vw,28px);line-height:1.5;margin-bottom:16px}
+  .hero-tagline em{display:block}
+  .hero-tagline-sub{font-size:15px;margin-bottom:14px}
+  .hero-desc{font-size:13px;line-height:1.85;margin-bottom:24px;color:rgba(26,26,26,0.68)}
+  .hero-open{padding:10px 16px;margin-bottom:18px}
+  .hero-open-sm{font-size:8px;letter-spacing:0.3em}
+  .hero-open-lg{font-size:15px;letter-spacing:0.08em}
+  .hero-btns{flex-direction:column;gap:8px}
+  .btn-main{text-align:center;padding:16px 20px;font-size:13px}
+  .btn-line{text-align:center;padding:15px 20px;font-size:12px;justify-content:center}
+  .btn-ghost{text-align:center;padding:13px 20px;font-size:11px}
+
+  /* BULB STRIPS */
+  .bulb{width:11px;height:11px;margin:0 3px}
+  .bulb-strip{padding:7px 0}
+
+  /* POPWALL */
+  .popwall-stripe{height:56px}
+  .ticker-item{font-size:10px;padding:0 28px}
+
+  /* SECTIONS */
+  section{padding:56px 20px}
+  .inner{max-width:100%;padding:0}
+  .s-label{font-size:8px;letter-spacing:0.4em}
+  .s-title{font-size:clamp(20px,6vw,26px);margin-bottom:24px}
+  .bar{width:24px;height:2px;margin-bottom:18px}
+
+  /* STORY */
+  .story-grid{grid-template-columns:1fr;gap:0}
+  .story-p{font-size:14px;line-height:2}
+  .story-pull{font-size:15px;padding:20px}
+  .story-photo{margin-top:48px;padding:6px 6px 36px}
+  .story-img{aspect-ratio:4/3}
+  .story-badge{padding:12px 14px;bottom:-20px;right:-6px}
+  .story-badge-n{font-size:22px}
+
+  /* FEATURES */
+  .feat-grid{grid-template-columns:1fr;gap:1px}
+  .feat-card{padding:24px 20px}
+  .feat-name{font-size:17px}
+  .feat-desc{font-size:12px}
+
+  /* SCENES */
+  .scene{grid-template-columns:44px 1fr;gap:0 12px;padding:20px 0}
+  .scene-no{font-size:24px}
+  .scene-text{font-size:13px;line-height:1.9}
+
+  /* SCHEDULE */
+  .tl{padding-left:28px}
+  .tl-dot{left:-32px;width:9px;height:9px}
+  .tl-date{font-size:8px;letter-spacing:0.25em}
+  .tl-name{font-size:15px}
+  .tl-desc{font-size:11px}
+  .tl-badge{font-size:7px;padding:2px 7px}
+  .tl-item{padding-bottom:28px}
+
+  /* CROWDFUND */
+  .cf-box{padding:24px 20px}
+  .cf-label{font-size:8px;letter-spacing:0.35em}
+  .cf-title{font-size:18px}
+  .cf-body{font-size:13px}
+  .cf-returns-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .cf-ret{padding:16px 12px}
+  .cf-ret-price{font-size:15px}
+  .cf-ret-name{font-size:11px}
+  .cf-ret-goods{min-height:48px}
+  .cf-ret-list{display:none}  /* hide details on mobile — show on tap ideally */
+  .cf-goods-strip{padding:16px 14px}
+  .cf-goods-row{gap:8px}
+  .cf-good span{font-size:8px}
+  .cf-note{font-size:10px}
+
+  /* SNS */
+  .sns-grid{grid-template-columns:1fr;gap:10px}
+  .sns-card{padding:20px 16px;display:grid;grid-template-columns:44px 1fr auto;align-items:center;text-align:left;gap:0 14px}
+  .sns-icon{width:36px;height:36px;margin:0;flex-shrink:0}
+  .sns-platform{font-size:13px;margin-bottom:1px}
+  .sns-handle{font-size:10px;margin-bottom:0}
+  .sns-cta{grid-column:3;font-size:10px;white-space:nowrap}
+
+  /* SIGNUP */
+  .signup{padding:52px 20px}
+  .signup-title{font-size:18px}
+  .signup-sub{font-size:12px}
+  .signup-form{flex-direction:column;gap:6px}
+  .signup-input{min-width:100%;padding:12px 14px}
+  .signup-btn{width:100%;padding:13px}
+
+  /* ACCESS */
+  .access-grid{grid-template-columns:1fr;gap:28px}
+  .access-addr{font-size:14px}
+  .access-key{min-width:44px;font-size:9px}
+  .access-val{font-size:12px}
+  .map-frame{aspect-ratio:1/1}
+
+  /* FOOTER */
+  footer{padding:0 20px 28px}
+  .foot-name{font-size:13px}
+  .foot-sub{font-size:8px;letter-spacing:0.25em}
+  .foot-links{gap:14px}
+  .foot-links a{font-size:9px}
+
+  /* Fix: story frame bolts on mobile */
+  .story-frame-bl,.story-frame-br,.story-frame::before,.story-frame::after{width:10px;height:10px}
+}
+
+/* ── VERY SMALL (< 360px) ── */
+@media(max-width:360px){
+  .hero-tagline{font-size:20px}
+  .cf-returns-grid{grid-template-columns:1fr}
+  .cf-ret-list{display:block}
+  nav .nav-cta{display:none}
+}
+
+/* ── PC TOUCH-UPS ── */
+@media(min-width:861px){
+  /* Ensure hero is always full height on desktop */
+  .hero{min-height:100vh}
+  .hero-body{min-height:calc(100vh - 58px)}
+  
+  /* Story photo - keep frame bolts inside */
+  .story-photo{overflow:visible}
+  
+  /* Feat grid always 3 cols on desktop */
+  .feat-grid{grid-template-columns:repeat(3,1fr)}
+  
+  /* CF returns: 4 across */
+  .cf-returns-grid{grid-template-columns:repeat(4,1fr)}
+  
+  /* Tighter scene list on desktop */
+  .scene-list{max-width:800px}
+  
+  /* SNS horizontal on desktop */
+  .sns-grid{grid-template-columns:repeat(3,1fr)}
+  
+  /* Access: side by side */
+  .access-grid{grid-template-columns:1fr 1fr}
+
+  /* Smooth hover on all interactive elements */
+  .feat-card,.sns-card,.cf-ret,.scene{transition:all 0.2s ease}
+  .cf-ret:hover{border-color:rgba(94,200,192,0.4);background:rgba(94,200,192,0.08)}
+  .scene:hover{background:rgba(26,26,26,0.03)}
+}
+
+/* ── MOBILE HERO: show teal gradient version ── */
+@media(max-width:480px){
+  /* Make hero text readable on teal bg */
+  .hero-tagline{color:#1A1A1A}
+  .hero-tagline em{color:#E8463A;text-shadow:none}
+  .hero-tagline-sub{color:#1A1A1A}
+  .hero-fever{color:#E8463A;text-shadow:none}
+  .hero-open{margin-top:4px}
+  .btn-ghost{border-color:rgba(26,26,26,0.3);color:#1A1A1A}
+  .btn-ghost:hover{border-color:#1A1A1A}
+}
+
+/* ── PREVENT HORIZONTAL SCROLL globally ── */
+html,body{max-width:100%;overflow-x:hidden}
+.bulb-strip{overflow:hidden;max-width:100vw}
+.ticker{overflow:hidden}
+.ticker-track{white-space:nowrap}
+section{overflow:hidden}
+
+/* ── TOUCH TARGETS (mobile) ── */
+@media(max-width:480px){
+  .btn-main,.btn-line,.btn-ghost,.nav-cta{min-height:48px;display:flex;align-items:center;justify-content:center}
+  .sns-card{min-height:60px}
+  nav a{min-height:44px;display:flex;align-items:center}
+}
+
+/* Hamburger menu */
+.nav-hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer;padding:4px;background:none;border:none}
+.nav-hamburger span{display:block;width:20px;height:2px;background:var(--cream);border-radius:1px;transition:transform 0.2s}
+.nav-mobile{display:none;position:fixed;top:56px;left:0;right:0;background:rgba(26,26,26,0.98);backdrop-filter:blur(12px);padding:20px 24px;z-index:199;border-bottom:1px solid rgba(94,200,192,0.2)}
+.nav-mobile.open{display:flex;flex-direction:column;gap:0}
+.nav-mobile a{font-size:14px;letter-spacing:0.2em;color:rgba(250,248,240,0.7);padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.05);display:block;transition:color 0.2s}
+.nav-mobile a:last-child{border:none;color:var(--yellow);margin-top:6px}
+.nav-mobile a:hover{color:var(--yellow)}
+@media(max-width:700px){
+  .nav-hamburger{display:flex}
+  .nav-links{display:none}
+}
+
+/* ── Additional refinements ── */
+
+/* Smooth scroll + font baseline */
+html{font-size:16px;-webkit-text-size-adjust:100%}
+
+/* PC: better typography spacing */
+@media(min-width:861px){
+  .story-p{font-size:16px}
+  .tl-name{font-size:18px}
+  .tl-desc{font-size:13px}
+  .feat-desc{font-size:13px}
+  .scene-text{font-size:15px}
+  .cf-ret-list{display:block}  /* always show on desktop */
+}
+
+/* Mobile SNS: reset grid override for proper display */
+@media(max-width:480px){
+  .sns-card{display:grid !important}
+  .sns-icon{grid-row:1;grid-column:1}
+  .sns-platform{grid-row:1;grid-column:2;margin-bottom:2px;align-self:end}
+  .sns-handle{grid-row:2;grid-column:2;margin-bottom:0}
+  .sns-cta{grid-row:1;grid-column:3;grid-row-end:3;align-self:center}
+}
+
+/* Mobile CF: show list items on click alternative — just show them small */
+@media(max-width:480px){
+  .cf-ret-list{display:block !important}
+  .cf-ret-list li{font-size:10px;line-height:1.6}
+}
+
+/* Map iframe mobile fix */
+@media(max-width:480px){
+  .map-frame{border-width:2px}
+  .map-frame iframe{pointer-events:auto}
+}
+
+/* Mobile: compress bulb count visually */
+@media(max-width:480px){
+  .bulbs60{transform:scaleX(0.85);transform-origin:left}
+}
+
+/* PC: hero body vertically centered properly */
+@media(min-width:861px){
+  .hero-body{display:grid;grid-template-columns:1fr auto;align-items:center}
+}
+
+/* Mobile: hero bottom padding for scroll hint */
+@media(max-width:480px){
+  .hero-left{padding-bottom:48px}
+}
+
+/* PC: Better feat-card hover */
+@media(min-width:861px){
+  .feat-card{cursor:default}
+  .feat-card:hover .feat-name{color:var(--yellow)}
+}
+
+/* Mobile: story-photo margin-top larger for badge clearance */
+@media(max-width:480px){
+  .story-photo{margin-top:56px !important}
+}
+
+/* Improve touch scrolling */
+* {-webkit-overflow-scrolling:touch}
+
+/* PC: inline returns grid spacing */
+@media(min-width:1060px){
+  .cf-returns-grid{gap:16px}
+  .cf-ret{padding:22px 18px}
+}
+
+/* Mobile nav blur doesn't work on all devices — fallback */
+.nav-mobile{-webkit-backdrop-filter:blur(12px)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-yu">湯</div>
+    <span class="nav-name">NIKKONIKO YU</span>
+  </div>
+  <div class="nav-links">
+    <a href="#story">ストーリー</a>
+    <a href="#features">施設</a>
+    <a href="#schedule">スケジュール</a>
+    <a href="#crowdfund">クラファン</a>
+    <a href="#access">アクセス</a>
+  </div>
+  <a href="#sns" class="nav-cta" id="nav-cta-desk">フォローする</a>
+  <button class="nav-hamburger" id="hamburger" aria-label="メニュー">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-mobile" id="nav-mobile">
+  <a href="#story" onclick="closeMenu()">ストーリー</a>
+  <a href="#features" onclick="closeMenu()">施設</a>
+  <a href="#schedule" onclick="closeMenu()">スケジュール</a>
+  <a href="#crowdfund" onclick="closeMenu()">クラファン</a>
+  <a href="#access" onclick="closeMenu()">アクセス</a>
+  <a href="#sns" onclick="closeMenu()">📲 LINE 登録する</a>
+</div>
+
+<!-- 電球ライン TOP -->
+<div class="bulb-strip" style="margin-top:58px">
+  <div class="bulbs60">
+    <div class="bulb br"></div><div class="bulb bw"></div><div class="bulb by"></div><div class="bulb bw"></div><div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb bp"></div><div class="bulb bw"></div>
+    <div class="bulb br"></div><div class="bulb bw"></div><div class="bulb by"></div><div class="bulb bw"></div><div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb bp"></div><div class="bulb bw"></div>
+    <div class="bulb br"></div><div class="bulb bw"></div><div class="bulb by"></div><div class="bulb bw"></div><div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb bp"></div><div class="bulb bw"></div>
+    <div class="bulb br"></div><div class="bulb bw"></div><div class="bulb by"></div><div class="bulb bw"></div><div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb bp"></div><div class="bulb bw"></div>
+    <div class="bulb br"></div><div class="bulb bw"></div><div class="bulb by"></div><div class="bulb bw"></div><div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb bp"></div><div class="bulb bw"></div>
+    <div class="bulb br"></div><div class="bulb bw"></div><div class="bulb by"></div><div class="bulb bw"></div><div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb bp"></div><div class="bulb bw"></div>
+    <div class="bulb br"></div><div class="bulb bw"></div><div class="bulb by"></div><div class="bulb bw"></div><div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb bp"></div><div class="bulb bw"></div>
+    <div class="bulb br"></div><div class="bulb bw"></div><div class="bulb by"></div><div class="bulb bw"></div><div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb bp"></div><div class="bulb bw"></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glass"></div>
+  <div class="hero-diamond"></div>
+  <div class="hero-sign-frame"><span class="sign-bolt-bl"></span><span class="sign-bolt-br"></span></div>
+  <div class="hero-glow"></div>
+  <div class="hero-body">
+    <div class="hero-left">
+      <div>
+        <p class="hero-fever">★ レッツフィーバー！ ★</p>
+        <h1 class="hero-tagline">
+          ニコニコパチンコが、<br><em>ニッコニコ湯</em>になる。
+        </h1>
+        <p class="hero-tagline-sub">福井駅前に、銭湯がかえってくる。</p>
+        <p class="hero-desc">
+          パチンコ台で隣同士だったあの人たちが、<br>今度は湯船で隣同士になる。<br>
+          変わらず、ニッコニコ——2026年10月、福井駅前に開業。
+        </p>
+      </div>
+      <div>
+        <div class="hero-open">
+          <span class="hero-open-sm">GRAND OPEN</span>
+          <span class="hero-open-lg">2026.10 OCT — FUKUI</span>
+        </div>
+        <div class="hero-btns">
+          <a href="#crowdfund" class="btn-main">クラファン情報を受け取る</a>
+          <a href="#sns" class="btn-line">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+            LINE 登録する
+          </a>
+          <a href="#story" class="btn-ghost">プロジェクトを知る</a>
+        </div>
+      </div>
+    </div>
+    <!-- 右ロゴ -->
+    <div class="hero-right">
+      <div class="hero-logo">
+        <svg width="290" height="430" viewBox="0 0 290 430" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 0 12px rgba(232,70,58,0.2))">
+          <defs>
+            <filter id="gr"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="gp"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <text x="6"  y="82"  font-family="'Dela Gothic One',sans-serif" font-size="70" fill="#E8463A" filter="url(#gr)">ニ</text>
+          <text x="6"  y="162" font-family="'Dela Gothic One',sans-serif" font-size="70" fill="#9B8EC4" filter="url(#gp)">コ</text>
+          <text x="6"  y="242" font-family="'Dela Gothic One',sans-serif" font-size="70" fill="#2A4B6E">ニ</text>
+          <text x="6"  y="322" font-family="'Dela Gothic One',sans-serif" font-size="70" fill="#4B9B5E">コ</text>
+          <text x="12" y="408" font-family="'Shippori Mincho',serif"      font-size="56" fill="#1A1A1A" font-weight="600">湯</text>
+          <rect x="88" y="12" width="1.5" height="400" fill="rgba(26,26,26,0.12)"/>
+          <text x="104" y="62"  font-family="'Dela Gothic One',sans-serif" font-size="44" fill="#E8463A" filter="url(#gr)" letter-spacing="4">N N</text>
+          <text x="116" y="108" font-family="'Dela Gothic One',sans-serif" font-size="44" fill="#9B8EC4" filter="url(#gp)" letter-spacing="16">I I</text>
+          <text x="104" y="154" font-family="'Dela Gothic One',sans-serif" font-size="44" fill="#2A4B6E" letter-spacing="4">K K</text>
+          <rect x="108" y="168" width="40" height="40" rx="4" fill="none" stroke="#4B9B5E" stroke-width="3.5"/>
+          <rect x="158" y="168" width="40" height="40" rx="4" fill="none" stroke="#4B9B5E" stroke-width="3.5"/>
+          <text x="92"  y="238" font-family="'Dela Gothic One',sans-serif" font-size="18" fill="#E8463A" filter="url(#gr)" letter-spacing="1">BATHHOUSE</text>
+          <circle cx="186" cy="330" r="70" fill="#E8463A" filter="url(#gr)"/>
+          <circle cx="186" cy="330" r="62" fill="#E8463A"/>
+          <circle cx="166" cy="315" r="7" fill="white"/>
+          <circle cx="206" cy="315" r="7" fill="white"/>
+          <path d="M158 338 Q186 358 214 338" stroke="white" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <text x="186" y="360" text-anchor="middle" font-family="'Shippori Mincho',serif" font-size="32" fill="rgba(255,255,255,0.6)" font-weight="600">湯</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 電球ライン BOTTOM -->
+<div class="bulb-strip">
+  <div class="bulbs60">
+    <div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb bp"></div><div class="bulb bw"></div><div class="bulb br"></div><div class="bulb bw"></div><div class="bulb by"></div><div class="bulb bw"></div>
+    <div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb bp"></div><div class="bulb bw"></div><div class="bulb br"></div><div class="bulb bw"></div><div class="bulb by"></div><div class="bulb bw"></div>
+    <div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb bp"></div><div class="bulb bw"></div><div class="bulb br"></div><div class="bulb bw"></div><div class="bulb by"></div><div class="bulb bw"></div>
+    <div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb bp"></div><div class="bulb bw"></div><div class="bulb br"></div><div class="bulb bw"></div><div class="bulb by"></div><div class="bulb bw"></div>
+    <div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb bp"></div><div class="bulb bw"></div><div class="bulb br"></div><div class="bulb bw"></div><div class="bulb by"></div><div class="bulb bw"></div>
+    <div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb bp"></div><div class="bulb bw"></div><div class="bulb br"></div><div class="bulb bw"></div><div class="bulb by"></div><div class="bulb bw"></div>
+    <div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb bp"></div><div class="bulb bw"></div><div class="bulb br"></div><div class="bulb bw"></div><div class="bulb by"></div><div class="bulb bw"></div>
+    <div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb bp"></div><div class="bulb bw"></div><div class="bulb br"></div><div class="bulb bw"></div><div class="bulb by"></div><div class="bulb bw"></div>
+  </div>
+</div>
+
+<!-- 壁画ポップアートバナー -->
+<div class="popwall">
+  <div class="popwall-stripe">
+    <div class="stripe s1"></div><div class="stripe s2"></div><div class="stripe s3"></div>
+    <div class="stripe s4"></div><div class="stripe s5"></div><div class="stripe s6"></div>
+    <div class="stripe s7"></div><div class="stripe s8"></div>
+    <div class="stripe s1"></div><div class="stripe s2"></div><div class="stripe s3"></div>
+    <div class="stripe s4"></div><div class="stripe s5"></div><div class="stripe s6"></div>
+    <div class="stripe s7"></div><div class="stripe s8"></div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">NIKKONIKO YU <span class="ticker-star">★</span></span>
+    <span class="ticker-item">福井駅前 新栄 <span class="ticker-star">★</span></span>
+    <span class="ticker-item">BATHHOUSE <span class="ticker-star">★</span></span>
+    <span class="ticker-item">2026年10月 グランドオープン <span class="ticker-star">★</span></span>
+    <span class="ticker-item">サウナ・水風呂・内気浴完備 <span class="ticker-star">★</span></span>
+    <span class="ticker-item">クラウドファンディング 準備中 <span class="ticker-star">★</span></span>
+    <span class="ticker-item">NIKKONIKO YU <span class="ticker-star">★</span></span>
+    <span class="ticker-item">福井駅前 新栄 <span class="ticker-star">★</span></span>
+    <span class="ticker-item">BATHHOUSE <span class="ticker-star">★</span></span>
+    <span class="ticker-item">2026年10月 グランドオープン <span class="ticker-star">★</span></span>
+    <span class="ticker-item">サウナ・水風呂・内気浴完備 <span class="ticker-star">★</span></span>
+    <span class="ticker-item">クラウドファンディング 準備中 <span class="ticker-star">★</span></span>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="inner">
+    <p class="s-label">01 — STORY</p>
+    <div class="story-grid">
+      <div>
+        <div class="bar bar-r"></div>
+        <h2 class="s-title">隣同士だったあの人たちが、<br>また隣同士になる。</h2>
+        <p class="story-p">長年、地域の人たちが通い続けた「ニコニコパチンコ」。閉店して灯りが消えたあの建物が、今度は湯気をあげる場所として生まれ変わります。</p>
+        <p class="story-p">パチンコ台で隣同士だった常連さんも、パチンコ屋には縁がなかった地元の人も——<strong>これからは湯船の横で、また顔を合わせましょう。</strong></p>
+        <p class="story-p">サラリーマンが仕事帰りにふらっと寄り道し、近所のおじいちゃんが夕飯前に一風呂浴び、新幹線で来た旅人がととのって商店街へ出ていく。そんな「ちょうどいい銭湯」を、福井の真ん中に取り戻すプロジェクトです。</p>
+        <div class="story-pull">変わらず、ニッコニコ。<br><span style="font-size:14px;opacity:0.65;font-weight:400">場所は変わっても、隣同士。</span></div>
+      </div>
+      <div class="story-photo">
+        <div class="story-frame"></div><span class="story-frame-bl"></span><span class="story-frame-br"></span>
+        <div class="story-img">
+          <img src="/mnt/user-data/uploads/1775520856164_image.png" alt="旧ニコニコパチンコ">
+        </div>
+        <div class="story-badge">
+          <span class="story-badge-n">4分</span>
+          <span class="story-badge-s">福井駅から徒歩</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="inner">
+    <p class="s-label">02 — FACILITIES</p>
+    <div class="bar bar-y"></div>
+    <h2 class="s-title" style="color:var(--cream)">施設の特徴</h2>
+    <div class="feat-grid">
+      <div class="feat-card"><p class="feat-no">01</p><h3 class="feat-name">大浴場</h3><p class="feat-desc">笏谷石・十和田石・吉野桧など厳選素材で本物の銭湯体験。男女それぞれに完備。軟水化装置・バイブラも導入。</p><span class="feat-pill">男女各1</span></div>
+      <div class="feat-card"><p class="feat-no">02</p><h3 class="feat-name">サウナ</h3><p class="feat-desc">ロウリュ対応の本格サウナ（10.6㎡）。駅前でこの体験ができることが大きな誘引力になる。</p><span class="feat-pill">ロウリュ対応</span></div>
+      <div class="feat-card"><p class="feat-no">03</p><h3 class="feat-name">水風呂・内気浴</h3><p class="feat-desc">「ととのい」の3点セット完備。サウナ→水風呂→外気浴の黄金ルーティンを駅前で。</p><span class="feat-pill">軟水化装置</span></div>
+      <div class="feat-card"><p class="feat-no">04</p><h3 class="feat-name">2F 休憩スペース</h3><p class="feat-desc">61㎡の開放的な湯上がりスペース。地元の人と旅人が隣り合う「まちの縁側」。</p><span class="feat-pill">61㎡</span></div>
+      <div class="feat-card"><p class="feat-no">05</p><h3 class="feat-name">Hotel ENOA 連携</h3><p class="feat-desc">隣接新築ホテル（10F・41室）と7gardenが一体運営。宿泊者への優待あり。宿泊客も地元も同じ湯船へ。</p><span class="feat-pill">10F / 41室</span></div>
+      <div class="feat-card"><p class="feat-no">06</p><h3 class="feat-name">月額会員制度</h3><p class="feat-desc">地域住民向け月額会員制・地元優待回数券（500円×30回）。新栄商店街との連携で街を回遊する動線を設計。</p><span class="feat-pill">地元優待</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 電球ライン MIDDLE -->
+<div class="bulb-strip">
+  <div class="bulbs60">
+    <div class="bulb by"></div><div class="bulb bw"></div><div class="bulb br"></div><div class="bulb bw"></div><div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb bp"></div><div class="bulb bw"></div>
+    <div class="bulb by"></div><div class="bulb bw"></div><div class="bulb br"></div><div class="bulb bw"></div><div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb bp"></div><div class="bulb bw"></div>
+    <div class="bulb by"></div><div class="bulb bw"></div><div class="bulb br"></div><div class="bulb bw"></div><div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb bp"></div><div class="bulb bw"></div>
+    <div class="bulb by"></div><div class="bulb bw"></div><div class="bulb br"></div><div class="bulb bw"></div><div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb bp"></div><div class="bulb bw"></div>
+    <div class="bulb by"></div><div class="bulb bw"></div><div class="bulb br"></div><div class="bulb bw"></div><div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb bp"></div><div class="bulb bw"></div>
+    <div class="bulb by"></div><div class="bulb bw"></div><div class="bulb br"></div><div class="bulb bw"></div><div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb bp"></div><div class="bulb bw"></div>
+    <div class="bulb by"></div><div class="bulb bw"></div><div class="bulb br"></div><div class="bulb bw"></div><div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb bp"></div><div class="bulb bw"></div>
+    <div class="bulb by"></div><div class="bulb bw"></div><div class="bulb br"></div><div class="bulb bw"></div><div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb bp"></div><div class="bulb bw"></div>
+  </div>
+</div>
+
+<!-- SCENES -->
+<section class="scenes" id="scenes">
+  <div class="inner">
+    <p class="s-label">03 — CONCEPT</p>
+    <div class="bar bar-m"></div>
+    <h2 class="s-title">3つの約束</h2>
+    <div class="scene-list">
+      <div class="scene">
+        <div class="scene-no">01</div>
+        <div>
+          <p class="scene-who">居場所を、つなぐ</p>
+          <p class="scene-text">パチンコ台に向かって隣同士で座っていた常連さんたちも、パチンコ屋には行かなかった地域の人も、これからは湯船で隣同士に。地域の居場所として継続させる。</p>
+        </div>
+      </div>
+      <div class="scene">
+        <div class="scene-no">02</div>
+        <div>
+          <p class="scene-who">「ちょうどいい」銭湯を取り戻す</p>
+          <p class="scene-text">特別な日に行く場所ではなく、「仕事帰りのサラリーマン」や「夕飯前のおじいちゃん」が毎日当たり前に寄れる生活の一部。福井市中心部から減ってしまった「歩いていける銭湯」を復活させる。</p>
+        </div>
+      </div>
+      <div class="scene">
+        <div class="scene-no">03</div>
+        <div>
+          <p class="scene-who">まちを、巡らせる</p>
+          <p class="scene-text">「お風呂上がりはあそこの居酒屋へ」「あそこの定食屋の帰りに一風呂」。ニッコニコ湯ができることで、近所の店にもう一度人の流れが生まれる。昔の商店街にあったような、ゆるやかな繋がりを再構築する。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="schedule" id="schedule">
+  <div class="inner">
+    <p class="s-label">04 — SCHEDULE</p>
+    <div class="bar bar-y"></div>
+    <h2 class="s-title" style="color:var(--cream)">開業までのスケジュール</h2>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-dot dot-now"></div>
+        <p class="tl-date">2026年4月中旬</p>
+        <h3 class="tl-name">サービスサイト・SNS ローンチ<span class="tl-badge now">NOW</span></h3>
+        <p class="tl-desc">公式サイト開設。X・インスタ・LINE公式同時開設。プロジェクト発信スタート。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot dot-cf"></div>
+        <p class="tl-date">2026年5月末</p>
+        <h3 class="tl-name">クラファン見込客リーチ・ストック化</h3>
+        <p class="tl-desc">LINE登録・SNSフォロワーを通じた応援者コミュニティ形成。CAMPFIRE準備。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot dot-def"></div>
+        <p class="tl-date">2026年6月上旬</p>
+        <h3 class="tl-name">リノベーション着工</h3>
+        <p class="tl-desc">旧ニコニコパチンコのリノベ工事スタート。県都まちなか再生ファンド事業（補助率2/3）適用。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot dot-def"></div>
+        <p class="tl-date">2026年6〜8月</p>
+        <h3 class="tl-name">工事期間 / 開業前PR強化</h3>
+        <p class="tl-desc">工事進捗をSNSで発信。クラウドファンディング実施。支援者向けプレオープン招待準備。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot dot-def"></div>
+        <p class="tl-date">2026年9月</p>
+        <h3 class="tl-name">完成・プレオープン</h3>
+        <p class="tl-desc">クラファン支援者向けプレオープン体験。施設完成披露。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot dot-open"></div>
+        <p class="tl-date">2026年10月</p>
+        <h3 class="tl-name">グランドオープン<span class="tl-badge open">OPEN</span></h3>
+        <p class="tl-desc">ニッコニコ湯、正式開業。福井駅前・新栄商店街に新しい「まちの縁側」が誕生。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CROWDFUNDING -->
+<section class="crowdfund" id="crowdfund">
+  <div class="inner">
+    <p class="s-label">05 — CROWDFUNDING</p>
+    <div class="bar bar-r"></div>
+    <h2 class="s-title">クラウドファンディングで<br>一緒につくる</h2>
+
+    <div class="cf-box">
+      <span class="cf-box-bl"></span><span class="cf-box-br"></span>
+      <p class="cf-label">CAMPFIRE — 2026年5月開始予定</p>
+      <h3 class="cf-title">廃パチンコ店を、福井の<br>「まちの縁側」銭湯に変える</h3>
+      <p class="cf-body">黄金湯（東京・新宿）のクラファンが開始75分で目標300万円を達成したように、銭湯への共感はプロジェクトへの強い支持につながります。ニッコニコ湯も「地域の居場所をつなぐ」という想いに共鳴してくれる仲間を募ります。</p>
+
+      <!-- RETURNS with VI goods -->
+      <div class="cf-returns-grid">
+
+        <div class="cf-ret">
+          <div class="cf-ret-head">
+            <span class="cf-ret-price">¥3,000〜</span>
+            <span class="cf-ret-name">応援コース</span>
+          </div>
+          <div class="cf-ret-goods">
+            <!-- Sticker SVG -->
+            <svg width="64" height="64" viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="30" fill="#E8463A" stroke="white" stroke-width="2"/>
+              <circle cx="24" cy="26" r="5" fill="white"/>
+              <circle cx="40" cy="26" r="5" fill="white"/>
+              <path d="M20 40 Q32 52 44 40" stroke="white" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              <circle cx="32" cy="50" r="14" fill="none" stroke="white" stroke-width="2"/>
+              <text x="32" y="54" text-anchor="middle" font-size="11" fill="white" font-weight="900" font-family="serif">湯</text>
+            </svg>
+          </div>
+          <ul class="cf-ret-list">
+            <li>サンクスメール</li>
+            <li>限定ステッカー × 1枚<br><small>（スマイル＆湯マーク）</small></li>
+            <li>SNS紹介</li>
+          </ul>
+        </div>
+
+        <div class="cf-ret cf-ret--hot">
+          <div class="cf-ret-badge">人気</div>
+          <div class="cf-ret-head">
+            <span class="cf-ret-price">¥10,000〜</span>
+            <span class="cf-ret-name">入浴券コース</span>
+          </div>
+          <div class="cf-ret-goods">
+            <!-- Ticket SVG -->
+            <svg width="96" height="56" viewBox="0 0 96 56">
+              <rect x="2" y="2" width="92" height="52" rx="4" fill="#1A1A1A" stroke="#F5C800" stroke-width="2"/>
+              <rect x="2" y="2" width="92" height="52" rx="4" fill="none" stroke="#F5C800" stroke-width="2"/>
+              <!-- perforated line -->
+              <line x1="26" y1="2" x2="26" y2="54" stroke="#F5C800" stroke-width="1" stroke-dasharray="3 2"/>
+              <!-- left: 湯mark -->
+              <circle cx="14" cy="28" r="10" fill="#E8463A"/>
+              <text x="14" y="32" text-anchor="middle" font-size="10" fill="white" font-weight="900" font-family="serif">湯</text>
+              <!-- right: text -->
+              <text x="60" y="20" text-anchor="middle" font-size="7" fill="#F5C800" font-family="sans-serif" letter-spacing="1">NIKKONIKO</text>
+              <text x="60" y="32" text-anchor="middle" font-size="9" fill="white" font-weight="700" font-family="sans-serif">プレオープン</text>
+              <text x="60" y="42" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.6)" font-family="sans-serif">入浴券 × 3枚</text>
+            </svg>
+          </div>
+          <ul class="cf-ret-list">
+            <li>プレオープン入浴券 × 3枚</li>
+            <li>限定ステッカー3種セット<br><small>（スマイル・FEVER・BATHHOUSE）</small></li>
+            <li>限定フェイスタオル × 1枚</li>
+          </ul>
+        </div>
+
+        <div class="cf-ret">
+          <div class="cf-ret-head">
+            <span class="cf-ret-price">¥30,000〜</span>
+            <span class="cf-ret-name">常連コース</span>
+          </div>
+          <div class="cf-ret-goods">
+            <!-- Towel SVG -->
+            <svg width="90" height="50" viewBox="0 0 90 50">
+              <rect x="2" y="8" width="86" height="34" rx="3" fill="#f0ede3" stroke="#ddd" stroke-width="1"/>
+              <!-- texture lines -->
+              <line x1="2" y1="14" x2="88" y2="14" stroke="#e0ddd8" stroke-width="0.5"/>
+              <line x1="2" y1="20" x2="88" y2="20" stroke="#e0ddd8" stroke-width="0.5"/>
+              <line x1="2" y1="26" x2="88" y2="26" stroke="#e0ddd8" stroke-width="0.5"/>
+              <line x1="2" y1="32" x2="88" y2="32" stroke="#e0ddd8" stroke-width="0.5"/>
+              <line x1="2" y1="38" x2="88" y2="38" stroke="#e0ddd8" stroke-width="0.5"/>
+              <!-- logo on towel -->
+              <circle cx="45" cy="25" r="12" fill="#E8463A" opacity="0.85"/>
+              <circle cx="38" cy="22" r="2.5" fill="white"/>
+              <circle cx="52" cy="22" r="2.5" fill="white"/>
+              <path d="M36 30 Q45 36 54 30" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <text x="45" y="4" text-anchor="middle" font-size="6" fill="#888" font-family="sans-serif" letter-spacing="1">FACE TOWEL</text>
+            </svg>
+          </div>
+          <ul class="cf-ret-list">
+            <li>月額会員 1ヶ月分</li>
+            <li>限定フェイスタオル × 1枚</li>
+            <li>ステッカーセット</li>
+            <li>プレオープン優先招待</li>
+          </ul>
+        </div>
+
+        <div class="cf-ret">
+          <div class="cf-ret-head">
+            <span class="cf-ret-price">¥100,000〜</span>
+            <span class="cf-ret-name">まちづくりコース</span>
+          </div>
+          <div class="cf-ret-goods">
+            <!-- Coin SVG -->
+            <svg width="60" height="60" viewBox="0 0 60 60">
+              <defs>
+                <radialGradient id="cg" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#f0d060"/>
+                  <stop offset="60%" stop-color="#c8a020"/>
+                  <stop offset="100%" stop-color="#a07810"/>
+                </radialGradient>
+              </defs>
+              <circle cx="30" cy="30" r="28" fill="url(#cg)"/>
+              <circle cx="30" cy="30" r="24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+              <circle cx="30" cy="30" r="20" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
+              <!-- smiley on coin -->
+              <circle cx="24" cy="26" r="2.5" fill="rgba(255,255,255,0.7)"/>
+              <circle cx="36" cy="26" r="2.5" fill="rgba(255,255,255,0.7)"/>
+              <path d="M22 34 Q30 40 38 34" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <text x="30" y="50" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.6)" font-family="sans-serif" letter-spacing="1">BATHHOUSE</text>
+            </svg>
+          </div>
+          <ul class="cf-ret-list">
+            <li>年間会員（12ヶ月）</li>
+            <li>限定コイン（ゴールド）× 1枚</li>
+            <li>ロングTシャツ or トート × 1点</li>
+            <li>施設内 銘板掲載</li>
+            <li>プレオープン特別体験招待</li>
+          </ul>
+        </div>
+
+      </div><!-- /cf-returns-grid -->
+
+      <!-- goods strip -->
+      <div class="cf-goods-strip">
+        <p class="cf-goods-title">クラファン限定グッズ ラインナップ</p>
+        <div class="cf-goods-row">
+          <div class="cf-good">
+            <svg width="48" height="48" viewBox="0 0 48 48">
+              <circle cx="24" cy="24" r="22" fill="#E8463A"/>
+              <circle cx="18" cy="20" r="4" fill="white"/>
+              <circle cx="30" cy="20" r="4" fill="white"/>
+              <path d="M15 30 Q24 38 33 30" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <circle cx="24" cy="38" r="8" fill="none" stroke="white" stroke-width="1.5"/>
+              <text x="24" y="41" text-anchor="middle" font-size="8" fill="white" font-family="serif" font-weight="700">湯</text>
+            </svg>
+            <span>ステッカー</span>
+          </div>
+          <div class="cf-good">
+            <svg width="48" height="48" viewBox="0 0 48 48">
+              <rect x="4" y="14" width="40" height="20" rx="2" fill="#f0ede3" stroke="#ccc" stroke-width="1"/>
+              <line x1="4" y1="19" x2="44" y2="19" stroke="#ddd" stroke-width="0.5"/>
+              <line x1="4" y1="24" x2="44" y2="24" stroke="#ddd" stroke-width="0.5"/>
+              <line x1="4" y1="29" x2="44" y2="29" stroke="#ddd" stroke-width="0.5"/>
+              <circle cx="24" cy="24" r="7" fill="#E8463A" opacity="0.9"/>
+              <circle cx="21" cy="22" r="1.5" fill="white"/>
+              <circle cx="27" cy="22" r="1.5" fill="white"/>
+              <path d="M20 27 Q24 30 28 27" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              <text x="24" y="10" text-anchor="middle" font-size="5" fill="#999" font-family="sans-serif">FACE TOWEL</text>
+            </svg>
+            <span>フェイスタオル</span>
+          </div>
+          <div class="cf-good">
+            <svg width="48" height="48" viewBox="0 0 48 48">
+              <defs><radialGradient id="sg" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#e0e0e0"/><stop offset="100%" stop-color="#a0a0a0"/></radialGradient></defs>
+              <circle cx="24" cy="24" r="20" fill="url(#sg)"/>
+              <circle cx="24" cy="24" r="16" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+              <circle cx="19" cy="21" r="2" fill="rgba(255,255,255,0.7)"/>
+              <circle cx="29" cy="21" r="2" fill="rgba(255,255,255,0.7)"/>
+              <path d="M17 28 Q24 33 31 28" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              <text x="24" y="39" text-anchor="middle" font-size="5" fill="rgba(255,255,255,0.6)" font-family="sans-serif">NIKONIKO</text>
+            </svg>
+            <span>記念コイン</span>
+          </div>
+          <div class="cf-good">
+            <svg width="48" height="48" viewBox="0 0 48 48">
+              <!-- tshirt shape -->
+              <path d="M8 12 L16 6 L20 12 L28 12 L32 6 L40 12 L36 18 L32 16 L32 42 L16 42 L16 16 L12 18 Z" fill="#f0ede3" stroke="#ccc" stroke-width="1"/>
+              <!-- logo -->
+              <circle cx="24" cy="28" r="7" fill="none" stroke="#E8463A" stroke-width="1.5"/>
+              <circle cx="21" cy="26" r="1.5" fill="#9B8EC4"/>
+              <circle cx="27" cy="26" r="1.5" fill="#4B9B5E"/>
+              <path d="M20 31 Q24 34 28 31" stroke="#E8463A" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            </svg>
+            <span>Tシャツ</span>
+          </div>
+          <div class="cf-good">
+            <svg width="48" height="48" viewBox="0 0 48 48">
+              <!-- tote shape -->
+              <path d="M8 20 L10 6 L38 6 L40 20" fill="none" stroke="#ccc" stroke-width="1.5"/>
+              <rect x="8" y="20" width="32" height="24" rx="2" fill="#f0ede3" stroke="#ccc" stroke-width="1"/>
+              <path d="M16 20 Q16 10 24 10 Q32 10 32 20" fill="none" stroke="#aaa" stroke-width="1.5"/>
+              <!-- logo on tote -->
+              <circle cx="24" cy="32" r="7" fill="none" stroke="#E8463A" stroke-width="1.5"/>
+              <circle cx="21" cy="30" r="1.5" fill="#9B8EC4"/>
+              <circle cx="27" cy="30" r="1.5" fill="#4B9B5E"/>
+            </svg>
+            <span>トートバッグ</span>
+          </div>
+          <div class="cf-good">
+            <svg width="48" height="48" viewBox="0 0 48 48">
+              <!-- stamp card -->
+              <rect x="4" y="8" width="40" height="32" rx="3" fill="#FFF8D0" stroke="#F5C800" stroke-width="2"/>
+              <text x="24" y="17" text-anchor="middle" font-size="5.5" fill="#888" font-family="sans-serif" letter-spacing="0.5">地元優待 500円</text>
+              <circle cx="14" cy="25" r="4" fill="#E8463A" opacity="0.3"/>
+              <circle cx="24" cy="25" r="4" fill="#E8463A" opacity="0.3"/>
+              <circle cx="34" cy="25" r="4" fill="#E8463A" opacity="0.3"/>
+              <circle cx="14" cy="33" r="4" fill="#E8463A" opacity="0.3"/>
+              <circle cx="24" cy="33" r="4" fill="#E8463A" opacity="0.3"/>
+              <circle cx="34" cy="33" r="4" fill="#E8463A" opacity="0.3"/>
+              <text x="24" y="43" text-anchor="middle" font-size="5" fill="#aaa" font-family="sans-serif">×30回分</text>
+            </svg>
+            <span>地元優待回数券</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="cf-note">※リターン内容・金額は変更になる場合があります。詳細はLINEおよびSNSでお届けします。<br>※リターン品は店舗でのお渡しが基本となります（一部郵送対応）。</p>
+    </div>
+  </div>
+</section>
+
+<!-- SNS -->
+<section class="sns-sec" id="sns">
+  <div class="inner">
+    <p class="s-label">06 — FOLLOW US</p>
+    <div class="bar bar-m"></div>
+    <h2 class="s-title">SNS・LINEで最新情報を</h2>
+    <div class="sns-grid">
+      <a href="#" class="sns-card sns-tw">
+        <div class="sns-icon"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.735-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div>
+        <p class="sns-platform">X (Twitter)</p>
+        <p class="sns-handle">@nikoniko_yu_fukui</p>
+        <p class="sns-cta">フォローする →</p>
+      </a>
+      <a href="#" class="sns-card sns-ig">
+        <div class="sns-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></div>
+        <p class="sns-platform">Instagram</p>
+        <p class="sns-handle">@nikoniko_yu_fukui</p>
+        <p class="sns-cta">フォローする →</p>
+      </a>
+      <a href="#" class="sns-card sns-ln">
+        <div class="sns-icon"><svg viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg></div>
+        <p class="sns-platform">LINE 公式</p>
+        <p class="sns-handle">@nikonikobath</p>
+        <p class="sns-cta">友だち追加 →</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNUP -->
+<section class="signup">
+  <div class="signup-inner">
+    <h2 class="signup-title">クラファン開始をいち早く知りたい方へ</h2>
+    <p class="signup-sub">メールアドレスをご登録いただくと、クラウドファンディング開始のお知らせをいち早くお届けします。</p>
+    <div class="signup-form">
+      <input type="email" class="signup-input" placeholder="メールアドレスを入力">
+      <button class="signup-btn">通知を受け取る</button>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESS -->
+<section class="access" id="access">
+  <div class="inner">
+    <p class="s-label">07 — ACCESS</p>
+    <div class="bar bar-f"></div>
+    <h2 class="s-title">アクセス</h2>
+    <div class="access-grid">
+      <div>
+        <p class="access-addr">〒910-0006<br>福井県福井市中央1丁目12<br>新栄商店街内（旧ニコニコパチンコ）</p>
+        <div class="access-rows">
+          <div class="access-row"><span class="access-key">新幹線</span><span class="access-val">北陸新幹線「福井駅」西口から徒歩4分</span></div>
+          <div class="access-row"><span class="access-key">東京から</span><span class="access-val">北陸新幹線で最速2時間51分</span></div>
+          <div class="access-row"><span class="access-key">大阪から</span><span class="access-val">サンダーバード+北陸新幹線で最速1時間44分</span></div>
+          <div class="access-row"><span class="access-key">周辺</span><span class="access-val">ガレリア商店街・新栄STREET間。コノジナガヤ・NIVI隣接</span></div>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe src="https://maps.google.com/maps?q=36.0625,136.2186&z=18&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="bulb-strip" style="margin-bottom:48px">
+    <div class="bulbs60">
+      <div class="bulb bp"></div><div class="bulb bw"></div><div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb by"></div><div class="bulb bw"></div><div class="bulb br"></div><div class="bulb bw"></div>
+      <div class="bulb bp"></div><div class="bulb bw"></div><div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb by"></div><div class="bulb bw"></div><div class="bulb br"></div><div class="bulb bw"></div>
+      <div class="bulb bp"></div><div class="bulb bw"></div><div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb by"></div><div class="bulb bw"></div><div class="bulb br"></div><div class="bulb bw"></div>
+      <div class="bulb bp"></div><div class="bulb bw"></div><div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb by"></div><div class="bulb bw"></div><div class="bulb br"></div><div class="bulb bw"></div>
+      <div class="bulb bp"></div><div class="bulb bw"></div><div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb by"></div><div class="bulb bw"></div><div class="bulb br"></div><div class="bulb bw"></div>
+      <div class="bulb bp"></div><div class="bulb bw"></div><div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb by"></div><div class="bulb bw"></div><div class="bulb br"></div><div class="bulb bw"></div>
+      <div class="bulb bp"></div><div class="bulb bw"></div><div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb by"></div><div class="bulb bw"></div><div class="bulb br"></div><div class="bulb bw"></div>
+      <div class="bulb bp"></div><div class="bulb bw"></div><div class="bulb bm"></div><div class="bulb bw"></div><div class="bulb by"></div><div class="bulb bw"></div><div class="bulb br"></div><div class="bulb bw"></div>
+    </div>
+  </div>
+  <div class="foot-logo">
+    <div class="foot-yu">湯</div>
+    <span class="foot-name">NIKKONIKO YU</span>
+  </div>
+  <p class="foot-sub">NIKKONIKO BATHHOUSE — FUKUI SHINSAKAE</p>
+  <div class="foot-links">
+    <a href="#story">ストーリー</a><a href="#features">施設</a>
+    <a href="#schedule">スケジュール</a><a href="#crowdfund">クラファン</a>
+    <a href="#sns">SNS</a><a href="#access">アクセス</a>
+  </div>
+  <p class="foot-7g">運営：<a href="https://7garden.co.jp" target="_blank">株式会社7garden</a>　代表取締役 北野 賢</p>
+  <p class="foot-copy">© 2026 NIKKONIKO YU / 7garden Inc. All Rights Reserved.</p>
+</footer>
+
+
+<script>
+const ham = document.getElementById('hamburger');
+const menu = document.getElementById('nav-mobile');
+const bars = ham.querySelectorAll('span');
+function closeMenu(){
+  menu.classList.remove('open');
+  bars[0].style.transform='';bars[1].style.opacity='1';bars[2].style.transform='';
+}
+ham.addEventListener('click',()=>{
+  const open = menu.classList.toggle('open');
+  if(open){bars[0].style.transform='translateY(6px) rotate(45deg)';bars[1].style.opacity='0';bars[2].style.transform='translateY(-6px) rotate(-45deg)'}
+  else{closeMenu()}
+});
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',closeMenu));
+// Hide desktop CTA on mobile
+function handleResize(){
+  const cta = document.getElementById('nav-cta-desk');
+  if(cta) cta.style.display = window.innerWidth <= 700 ? 'none' : '';
+}
+handleResize();
+window.addEventListener('resize', handleResize);
+</script>
+</body>
+</html>
